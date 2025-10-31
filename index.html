@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopify Promo Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2d3748;
+        }
+
+        .section-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #718096;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .card {
+            width: 320px;
+            height: 400px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .card-front {
+            background-color: white;
+            color: #2d3748;
+        }
+
+        .card-back {
+            background-color: #4a5568;
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .card-1 .card-icon {
+            background-color: rgba(66, 153, 225, 0.1);
+            color: #4299e1;
+        }
+
+        .card-2 .card-icon {
+            background-color: rgba(72, 187, 120, 0.1);
+            color: #48bb78;
+        }
+
+        .card-3 .card-icon {
+            background-color: rgba(237, 137, 54, 0.1);
+            color: #ed8936;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .promo-code {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 25px 0;
+            letter-spacing: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .card-back p {
+            color: #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .copy-btn {
+            background-color: white;
+            color: #4a5568;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .instructions {
+            margin-top: 40px;
+            text-align: center;
+            color: #718096;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="section-title">
+        <h1>Special Offers</h1>
+        <p>Click on any card to reveal your exclusive promo code</p>
+    </div>
+
+    <div class="cards-container">
+        <!-- Card 1 -->
+        <div class="card card-1" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-icon">🛍️</div>
+                    <h3>First Order</h3>
+                    <p>Get a special discount on your first purchase with us. Perfect for new customers!</p>
+                </div>
+                <div class="card-back">
+                    <h3>First Order Discount</h3>
+                    <div class="promo-code">WELCOME15</div>
+                    <p>Use this code at checkout to get 15% off your first order</p>
+                    <button class="copy-btn" onclick="copyCode('WELCOME15', event)">Copy Code</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card card-2" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-icon">🚚</div>
+                    <h3>Free Shipping</h3>
+                    <p>Enjoy free shipping on all orders over $50. Limited time offer!</p>
+                </div>
+                <div class="card-back">
+                    <h3>Free Shipping</h3>
+                    <div class="promo-code">SHIPFREE</div>
+                    <p>Use this code for free shipping on orders over $50</p>
+                    <button class="copy-btn" onclick="copyCode('SHIPFREE', event)">Copy Code</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card card-3" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-icon">🎁</div>
+                    <h3>Seasonal Sale</h3>
+                    <p>Special seasonal discount for a limited time. Don't miss out!</p>
+                </div>
+                <div class="card-back">
+                    <h3>Seasonal Sale</h3>
+                    <div class="promo-code">SEASON25</div>
+                    <p>Use this code to get 25% off on selected items</p>
+                    <button class="copy-btn" onclick="copyCode('SEASON25', event)">Copy Code</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="instructions">Click on any card to reveal the promo code</p>
+
+    <script>
+        function flipCard(card) {
+            // Close other open cards
+            document.querySelectorAll('.card').forEach(item => {
+                if (item !== card && item.classList.contains('flipped')) {
+                    item.classList.remove('flipped');
+                }
+            });
+            
+            // Toggle the clicked card
+            card.classList.toggle('flipped');
+        }
+
+        function copyCode(code, event) {
+            // Prevent the card from flipping back when clicking the copy button
+            event.stopPropagation();
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(code).then(() => {
+                // Change button text temporarily
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        // Close card when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.card')) {
+                document.querySelectorAll('.card').forEach(card => {
+                    card.classList.remove('flipped');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
